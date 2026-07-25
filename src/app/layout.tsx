@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { CookieBanner } from "../components/CookieBanner";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
+import { sitePath } from "../lib/site-path";
 import "./globals.css";
 
 const montserrat = localFont({
@@ -24,7 +25,7 @@ const lato = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.syba.agency.fr"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.syba.agency.fr"),
   title: {
     default: "SYBA Agency",
     template: "%s — SYBA Agency",
@@ -50,9 +51,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="fr">
       <head>
-        <link rel="icon" href="/favicon.png" type="image/png" />
-        <link rel="shortcut icon" href="/favicon.png" type="image/png" />
-        <link rel="apple-touch-icon" href="/favicon.png" />
+        <link rel="icon" href={sitePath("/favicon.png")} type="image/png" />
+        <link rel="shortcut icon" href={sitePath("/favicon.png")} type="image/png" />
+        <link rel="apple-touch-icon" href={sitePath("/favicon.png")} />
       </head>
       <body className={`${montserrat.variable} ${lato.variable}`}>
         <a className="skip-link" href="#contenu">Aller au contenu</a>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { featuredProjects, services, testimonials } from "../data";
+import { sitePath } from "../lib/site-path";
 
 export default function Home() {
   return (
@@ -18,7 +19,7 @@ export default function Home() {
             </div>
             <div className="hero-aside">
               <div className="hero-emblem" aria-hidden="true">
-                <img src="/assets/logo/3 - Symbole du logo SYBA.png" alt="" />
+                <img src={sitePath("/assets/logo/3 - Symbole du logo SYBA.png")} alt="" />
               </div>
               <p className="hero-intro">
                 SYBA Agency conçoit des stratégies de communication sur-mesure et des identités visuelles fortes pour
@@ -78,7 +79,7 @@ export default function Home() {
           {featuredProjects.map((project, index) => (
             <figure className={`work-card work-card-${index + 1}`} key={project.image}>
               <img
-                src={`/assets/portfolio/${project.image}`}
+                src={sitePath(`/assets/portfolio/${project.image}`)}
                 alt="SLAEB"
               />
             </figure>

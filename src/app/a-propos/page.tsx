@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { sitePath } from "../../lib/site-path";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -15,7 +16,7 @@ export default function AboutPage() {
 
       <section className="founder-section">
         <div className="founder-logo" aria-hidden="true">
-          <img src="/assets/logo/1 - Logo final Syba Principale.png" alt="" />
+          <img src={sitePath("/assets/logo/1 - Logo final Syba Principale.png")} alt="" />
         </div>
         <div className="founder-copy">
           <p className="eyebrow">Qui se cache derrière SYBA Agency ?</p>

@@ -40,6 +40,7 @@ test("keeps shared components and content outside the route tree", () => {
   }
 
   assert.ok(existsSync(projectPath("src/data/index.ts")));
+  assert.ok(existsSync(projectPath("src/lib/site-path.ts")));
 });
 
 test("keeps the official contact content and favicon", () => {
@@ -50,4 +51,14 @@ test("keeps the official contact content and favicon", () => {
   assert.match(contact, /3 Rue Paul Langevin/);
   assert.match(footer, />Services</);
   assert.ok(existsSync(projectPath("public/favicon.png")));
+});
+
+test("is configured for GitHub Pages", () => {
+  const nextConfig = readFileSync(projectPath("next.config.ts"), "utf8");
+  const workflow = readFileSync(projectPath(".github/workflows/deploy-pages.yml"), "utf8");
+
+  assert.match(nextConfig, /output: "export"/);
+  assert.match(nextConfig, /basePath/);
+  assert.match(workflow, /NEXT_PUBLIC_BASE_PATH: \/Syba/);
+  assert.match(workflow, /actions\/deploy-pages@v4/);
 });

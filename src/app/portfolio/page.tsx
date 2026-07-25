@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { sitePath } from "../../lib/site-path";
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -37,12 +38,12 @@ export default function PortfolioPage() {
         </header>
 
         <figure className="portfolio-feature">
-          <img src="/assets/portfolio/9a5c67a7-c55e-464c-91ac-98f84b0b5dca.JPG" alt="SLAEB" />
+          <img src={sitePath("/assets/portfolio/9a5c67a7-c55e-464c-91ac-98f84b0b5dca.JPG")} alt="SLAEB" />
         </figure>
 
         <div className="portfolio-pair">
-          <figure><img src="/assets/portfolio/4369bad1-e747-4414-b4e6-1045e8905a2f.JPG" alt="" /></figure>
-          <figure><img src="/assets/portfolio/891de8f6-8311-4942-a927-85a2b3e2d42e.JPG" alt="" /></figure>
+          <figure><img src={sitePath("/assets/portfolio/4369bad1-e747-4414-b4e6-1045e8905a2f.JPG")} alt="" /></figure>
+          <figure><img src={sitePath("/assets/portfolio/891de8f6-8311-4942-a927-85a2b3e2d42e.JPG")} alt="" /></figure>
         </div>
 
         <header className="portfolio-chapter">
@@ -52,7 +53,7 @@ export default function PortfolioPage() {
         <div className="portfolio-social-grid">
           {socialVisuals.map((image) => (
             <figure key={image}>
-              <img src={`/assets/portfolio/${image}`} alt="" loading="lazy" />
+              <img src={sitePath(`/assets/portfolio/${image}`)} alt="" loading="lazy" />
             </figure>
           ))}
         </div>
