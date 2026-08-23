@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { sitePath } from "../lib/site-path";
 
 const navigation = [
   ["Accueil", "/"],
@@ -13,7 +14,7 @@ export function SiteHeader() {
     <header className="site-header">
       <Link className="brand" href="/" aria-label="SYBA Agency — Accueil">
         <span className="brand-mark" aria-hidden="true">
-          <span />
+          <img src={sitePath("/assets/logo/symbole-syba-2026.png")} alt="" />
         </span>
         <span className="brand-name">
           <strong>SYBA</strong>

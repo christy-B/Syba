@@ -157,8 +157,8 @@ export const testimonials = [
   {
     quote:
       "Nous avons confié la création de notre site internet à Syba Agency et le résultat dépasse nos attentes. L’équipe est extrêmement réactive, à l’écoute et pédagogue. Notre visibilité locale s’est nettement améliorée et nos clients adorent le design moderne du site !",
-    author: "Aissata M.",
-    role: "Fondatrice de KENESO",
+    author: "Choukourath",
+    role: "Fondatrice de Jolie-soir market",
   },
   {
     quote:

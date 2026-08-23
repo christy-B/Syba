@@ -57,6 +57,15 @@ export default function PortfolioPage() {
             </figure>
           ))}
         </div>
+
+        <div className="portfolio-pair">
+          <figure>
+            <img src={sitePath("/assets/portfolio/black-friday-pack-impact-1.png")} alt="" loading="lazy" />
+          </figure>
+          <figure>
+            <img src={sitePath("/assets/portfolio/black-friday-pack-impact-2.png")} alt="" loading="lazy" />
+          </figure>
+        </div>
       </section>
 
       <section className="project-outro">

@@ -45,12 +45,32 @@ test("keeps shared components and content outside the route tree", () => {
 
 test("keeps the official contact content and favicon", () => {
   const contact = readFileSync(projectPath("src/app/contact/page.tsx"), "utf8");
+  const contactForm = readFileSync(projectPath("src/components/ContactForm.tsx"), "utf8");
   const footer = readFileSync(projectPath("src/components/SiteFooter.tsx"), "utf8");
 
   assert.match(contact, /syba\.agency@gmail\.com/);
   assert.match(contact, /3 Rue Paul Langevin/);
+  assert.match(contactForm, /hook\.eu1\.make\.com\/6avmoi3acgsglt1p29oiwv75ncomyy81/);
+  assert.match(contactForm, /method: "POST"/);
   assert.match(footer, />Services</);
   assert.ok(existsSync(projectPath("public/favicon.png")));
+});
+
+test("uses the client-provided visual corrections", () => {
+  const home = readFileSync(projectPath("src/app/page.tsx"), "utf8");
+  const header = readFileSync(projectPath("src/components/SiteHeader.tsx"), "utf8");
+  const portfolio = readFileSync(projectPath("src/app/portfolio/page.tsx"), "utf8");
+
+  assert.match(home, /assets\/portrait-syba\.png/);
+  assert.match(home, /SYBA Agency conçoit des stratégies de communication sur-mesure/);
+  assert.match(home, /Parce que chaque marque a une histoire unique à raconter/);
+  assert.match(header, /assets\/logo\/symbole-syba-2026\.png/);
+  assert.match(portfolio, /black-friday-pack-impact-1\.png/);
+  assert.match(portfolio, /black-friday-pack-impact-2\.png/);
+  assert.ok(existsSync(projectPath("public/assets/portrait-syba.png")));
+  assert.ok(existsSync(projectPath("public/assets/logo/symbole-syba-2026.png")));
+  assert.ok(existsSync(projectPath("public/assets/portfolio/black-friday-pack-impact-1.png")));
+  assert.ok(existsSync(projectPath("public/assets/portfolio/black-friday-pack-impact-2.png")));
 });
 
 test("is configured for GitHub Pages", () => {

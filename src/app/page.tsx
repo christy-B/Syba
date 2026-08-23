@@ -17,19 +17,8 @@ export default function Home() {
                 Discutons de votre projet <span aria-hidden="true">↗</span>
               </Link>
             </div>
-            <div className="hero-aside">
-              <div className="hero-emblem" aria-hidden="true">
-                <img src={sitePath("/assets/logo/3 - Symbole du logo SYBA.png")} alt="" />
-              </div>
-              <p className="hero-intro">
-                SYBA Agency conçoit des stratégies de communication sur-mesure et des identités visuelles fortes pour
-                marquer les esprits et engager votre audience.
-              </p>
-              <div className="hero-actions">
-                <Link className="text-link" href="/portfolio">
-                  Découvrir nos réalisations <span aria-hidden="true">→</span>
-                </Link>
-              </div>
+            <div className="hero-aside hero-aside-photo">
+              <img src={sitePath("/assets/portrait-syba.png")} alt="" />
             </div>
           </div>
           <div className="hero-baseline" aria-label="Créativité, stratégie digitale, design">
@@ -41,7 +30,11 @@ export default function Home() {
       </section>
 
       <section className="manifesto-band" aria-label="Manifeste">
-        <p>Parce que chaque marque a une histoire unique à raconter.</p>
+        <img className="manifesto-icon" src={sitePath("/assets/logo/symbole-syba-2026.png")} alt="" />
+        <p className="manifesto-detail">
+          SYBA Agency conçoit des stratégies de communication sur-mesure et des identités visuelles fortes pour
+          marquer les esprits et engager votre audience.
+        </p>
       </section>
 
       <section className="section expertise-preview">
@@ -91,6 +84,7 @@ export default function Home() {
         <div className="about-statement">
           <p className="eyebrow">Le manifeste de l’agence</p>
           <h2>Révéler l’essence de votre marque, avec stratégie et esthétisme.</h2>
+          <p className="about-tagline">Parce que chaque marque a une histoire unique à raconter.</p>
         </div>
         <div className="about-copy">
           <p className="large-copy">
